@@ -34,6 +34,10 @@
     "transportation"
   ]);
 
+  const allowedCampaignNames = new Set([
+    "pongal_2027"
+  ]);
+
   const safeContactLinkUrls = {
     whatsapp_click: "https://wa.me/",
     phone_click: "tel:[redacted]",
@@ -75,8 +79,10 @@
     const safeParameters = {};
     const allowedParameters =
       eventName === "generate_lead"
-        ? new Set(["form_name", "service_type"])
-        : new Set(["link_url"]);
+        ? new Set(["form_name", "service_type", "campaign_name"])
+        : eventName === "whatsapp_click"
+          ? new Set(["link_url", "campaign_name"])
+          : new Set(["link_url"]);
 
     if (parameters && typeof parameters === "object" && !Array.isArray(parameters)) {
       Object.keys(parameters).forEach(function (name) {
@@ -91,7 +97,9 @@
         const isAllowedValue =
           name === "form_name"
             ? allowedLeadFormNames.has(value)
-            : allowedServiceTypes.has(value);
+            : name === "service_type"
+              ? allowedServiceTypes.has(value)
+              : allowedCampaignNames.has(value);
         if (!isAllowedValue) {
           console.warn("An invalid analytics parameter was omitted.", name);
           return;

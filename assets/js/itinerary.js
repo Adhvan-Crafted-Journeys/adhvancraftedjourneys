@@ -215,14 +215,15 @@
       });
     }
 
-    if (!imagePaths.length) return;
-
     // Fallback: use images already inside the slide.
     if (!imagePaths.length) {
-      slide.querySelectorAll("img").forEach(function (image) {
-        const src = image.getAttribute("src");
-        if (src) imagePaths.push(src);
-      });
+      const slide = opener.closest(".swiper-slide");
+      if (slide) {
+        slide.querySelectorAll("img").forEach(function (image) {
+          const src = image.getAttribute("src");
+          if (src) imagePaths.push(src);
+        });
+      }
     }
 
     if (!imagePaths.length) return;
